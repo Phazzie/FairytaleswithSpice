@@ -86,4 +86,5 @@ Probe plan (step 3, later): only read-only calls by default (`/v1/voices`, one s
 - **Emotion per line**, folded into that same call (VividVoice made one call per line), mapped to ElevenLabs voice settings.
 - **Director's Room:** fix a speaker, line, emotion or voice before spending audio credits.
 - **Read-along highlighting** from the timings ElevenLabs actually returns.
+- **The Skeptical Wombat commentary** (`ai/flows/skeptical-wombat.ts`: "jaded but not cynical, dry, clever" commentary on the text) and the wombat colour theme (`src/app/themes/skeptical-wombat.css`, `globals.css` "Wombat's Workshop"). These become the app's world and its margin notes.
 - **Interview a character** (Actor's Studio), done with the character brief plus the story so far, no FAISS. Marked optional in `FEATURES.md`.

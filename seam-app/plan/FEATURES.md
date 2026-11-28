@@ -56,6 +56,9 @@ Seam-v2 step 1. Every line has an ID; at planning, each one must map to at least
 - F4.1 Illustrate a chapter on request (xAI images), shown above the chapter, saved with it.
 - F4.2 Export the story as plain text, HTML, or EPUB, built in the browser.
 - F4.3 Copy a chapter to the clipboard.
+- F4.5 The Wombat's margin notes: on request, the Skeptical Wombat reads a chapter and leaves
+  2–4 dry, funny notes in the margin (one fast Grok call). A skepticism dial (mild / dry /
+  merciless) sets how hard it goes. Its notes can be sent as a direction for the next chapter.
 - F4.4 *(Optional, your call)* Interview a character: ask a cast member a question and they
   answer in character, using their brief and the story so far.
 
@@ -72,8 +75,8 @@ Seam-v2 step 1. Every line has an ID; at planning, each one must map to at least
 - F6.2 Per-IP rate limit on every paid endpoint.
 - F6.3 Security headers and a CSP that still allows the app's own calls.
 - F6.4 Works at phone and laptop width with no sideways scroll.
-- F6.5 A bold "world" for the look, chosen in the design pass (proposal below), not the
-  template hero-and-cards look.
+- F6.5 The **Skeptical Wombat** world (see below) runs every screen, not the template
+  hero-and-cards look.
 
 ## Choices I made (change any of them before you approve)
 
@@ -84,8 +87,11 @@ Seam-v2 step 1. Every line has an ID; at planning, each one must map to at least
    highlighting uses real timings. More calls, same total characters (same ElevenLabs cost).
 4. **Branch name** is this thread's `claude/project-thread-w3dej5`, not seam-v2's default
    `seam/rebuild` (my tools may only push here). The app still lives in `seam-app/`.
-5. **World proposal (for the design pass):** an after-hours *radio theatre*. You "commission" a
-   story at the box office (the blueprint), it's written as a script, the cast steps up to the
-   microphones (Cast & Director's Room), and the ON AIR light comes on when narration plays.
-   It turns the VividVoice merge into the whole point of the site.
+5. **World: the Skeptical Wombat** (your umbrella brand, your pick). The app is the Wombat's
+   burrow, a dubious little publishing house for spicy fairytales, run by a jaded but not cruel
+   wombat editor in the deadpan voice of Wombat Border Control. You file a commission (the
+   blueprint), the Wombat raises an eyebrow and stamps it, the chapters arrive as manuscripts
+   with its margin notes, and the cast reads them aloud in the recording booth. Colours from
+   VividVoice's wombat theme: wombat brown, nose orange, jacket teal, on warm burrow dark.
+   Every error message is the Wombat talking ("The ink's run dry. Someone forgot to pay Grok.").
 6. **Name:** keeping "Fairytales with Spice". Say if you want ideas.
