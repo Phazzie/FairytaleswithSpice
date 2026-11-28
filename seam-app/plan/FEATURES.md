@@ -54,7 +54,7 @@ Seam-v2 step 1. Every line has an ID; at planning, each one must map to at least
 ## F4. Extras
 
 - F4.1 Illustrate a chapter on request (xAI images), shown above the chapter, saved with it.
-- F4.2 Export the story as plain text, HTML, or EPUB, built in the browser.
+- F4.2 Export the story as plain text, HTML, EPUB or PDF, built in the browser.
 - F4.3 Copy a chapter to the clipboard.
 - F4.4 *(Optional, your call)* Interview a character: ask a cast member a question and they
   answer in character, using their brief and the story so far.
@@ -81,8 +81,9 @@ Seam-v2 step 1. Every line has an ID; at planning, each one must map to at least
 ## Choices I made (change any of them before you approve)
 
 1. **No accounts or cloud library.** It never worked in any deployment. Stories live on the device.
-2. **Export: TXT, HTML, EPUB.** Dropped "PDF" (it was plain text with a .pdf name) and DOCX.
-   Real PDF can be a later feature.
+2. **Export: TXT, HTML, EPUB, PDF.** The old app writes real, paginated PDFs (and real DOCX);
+   the PDF writer gets ported. **DOCX is dropped** as a scope cut: it's the least-used format
+   and the biggest of the writers. Say if you want it kept.
 3. **Narration is per line**, so a whole chapter fits under Vercel's response limit and
    highlighting uses real timings. More calls, same total characters (same ElevenLabs cost).
 4. **Branch name** is this thread's `claude/project-thread-w3dej5`, not seam-v2's default

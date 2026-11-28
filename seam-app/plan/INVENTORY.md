@@ -46,7 +46,7 @@ Probe plan (step 3, later): only read-only calls by default (`/v1/voices`, one s
 | `POST /api/story-lab/stories`, `/stories/:id/continue` | **Merged** into `/api/chapters` (they duplicated the jobs route). |
 | `POST /api/audio/convert` | **Replaced by** `POST /api/cast` (split a chapter into speaker lines with emotions and voices) and `POST /api/voice-line` (one line → audio + word timings). |
 | `POST /api/image/generate` | **Kept** as `POST /api/illustration`. |
-| `POST /api/export/save` | **Moved to the browser.** Text, HTML and EPUB are built client-side. The old "PDF" was plain text with a .pdf name, and DOCX is dropped (see choices). |
+| `POST /api/export/save` | **Moved to the browser.** Text, HTML, EPUB and PDF are built client-side; the old app's real PDF writer (`exportService.ts` `generatePDFContent` / `assemblePdfDocument`, paginated `%PDF-1.4`) is ported. Its real DOCX writer is dropped as a scope cut (see choices). |
 | `POST /api/story-lab/evaluate` | **Drop** (Proving Grounds only). |
 | `/api/story-lab/account/*` | **Drop** with the cloud library. |
 | `GET /api/health` | **Kept**, small: which keys are configured (never their values). |
