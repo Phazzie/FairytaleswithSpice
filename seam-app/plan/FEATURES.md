@@ -56,11 +56,11 @@ Seam-v2 step 1. Every line has an ID; at planning, each one must map to at least
 - F4.1 Illustrate a chapter on request (xAI images), shown above the chapter, saved with it.
 - F4.2 Export the story as plain text, HTML, or EPUB, built in the browser.
 - F4.3 Copy a chapter to the clipboard.
+- F4.4 *(Optional, your call)* Interview a character: ask a cast member a question and they
+  answer in character, using their brief and the story so far.
 - F4.5 The Wombat's margin notes: on request, the Skeptical Wombat reads a chapter and leaves
   2–4 dry, funny notes in the margin (one fast Grok call). A skepticism dial (mild / dry /
   merciless) sets how hard it goes. Its notes can be sent as a direction for the next chapter.
-- F4.4 *(Optional, your call)* Interview a character: ask a cast member a question and they
-  answer in character, using their brief and the story so far.
 
 ## F5. Library
 
