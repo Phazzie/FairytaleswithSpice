@@ -4,6 +4,14 @@ Created: 2026-05-26 00:12 EDT
 
 This is the chronological work log for the PR #70 recovery. It should capture commands, decisions, self-review notes, validation results, and anything that changes the plan.
 
+## 2026-12-15 UTC - Plan the open pull-request queue
+
+Added `docs/plans/2026-12-15-0851-chore-working-app-queue-plan.md`. This slice is the plan only. It does not merge, close, or delete any pull request, and it does not change app code.
+
+The plan holds #370. Bearer redaction already landed as #373, so #316 is closed after that rather than merged. #322 and #327 wait on a lockfile-only replacement. #198, #325, and #367 close only after written reasons and a close-time check that their heads have not moved. Full-chapter narration, signed-in cloud save, and crash-safe jobs stay non-claims.
+
+Validation for this docs slice: `git diff --check`.
+
 ## 2026-12-15 UTC - Bearer redaction from #316, without the generated-key posture
 
 Brought the `redactBearerTokens` behavior from pull request #316 onto current `main` without merging that branch's changelog. The September branch merges cleanly, and its changelog would replay a thousand lines of "in review" history over the log that has moved on.
