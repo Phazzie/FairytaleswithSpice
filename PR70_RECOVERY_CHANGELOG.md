@@ -4,6 +4,14 @@ Created: 2026-05-26 00:12 EDT
 
 This is the chronological work log for the PR #70 recovery. It should capture commands, decisions, self-review notes, validation results, and anything that changes the plan.
 
+## 2026-12-15 UTC - Bearer redaction from #316, without the generated-key posture
+
+Brought the `redactBearerTokens` behavior from pull request #316 onto current `main` without merging that branch's changelog. The September branch merges cleanly, and its changelog would replay a thousand lines of "in review" history over the log that has moved on.
+
+`shared/sensitiveTextRedaction.ts` and `tests/log-redaction.test.ts` are the #316 versions. `SECURITY_IMPLEMENTATION_GUIDE.md` Note 7 records the same rules, including the residual short alphabetic token and the long-word cutoff. The note that operators could be required to generate keys with `openssl rand -hex 24` stays a recorded decision. This slice does not make generated keys mandatory.
+
+#315, which #316 was stacked on, is already merged. Issue #314 is the defect this closes once the tests pass and this lands.
+
 ## 2026-11-12 UTC - Origin Depot CI alongside the GitHub recovery workflow
 
 GitHub Actions is billing-locked for this account. CI for the detach move lives in `.depot/workflows/ci.yml` (`depot-ubuntu-24.04`, Node 20) and does not delete `.github/workflows/recovery-ci.yml`.
