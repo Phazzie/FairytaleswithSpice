@@ -4,6 +4,14 @@ Created: 2026-05-26 00:12 EDT
 
 This is the chronological work log for the PR #70 recovery. It should capture commands, decisions, self-review notes, validation results, and anything that changes the plan.
 
+## 2026-12-15 UTC - Correct status claims that contradicted main
+
+The shipping report no longer says audio is entirely deferred. Opening-excerpt preview shipped in #323. Full-chapter narration and the Story Lab `'audio'` job kind stay deferred.
+
+The completion plan and the living-book plan now say #357 merged. `createJob()` and `updateJob()` are one atomic CTE each. The Neon lost-response ambiguity and #135 stay open. The living-book outbox task no longer describes the two-query gap as current.
+
+`STORY_LAB_CONCEPT_CHECKLIST.md` labels its July percentages as a historical snapshot.
+
 ## 2026-12-15 UTC - Plan the open pull-request queue
 
 Added `docs/plans/2026-12-15-0851-chore-working-app-queue-plan.md`. This slice is the plan only. It does not merge, close, or delete any pull request, and it does not change app code.

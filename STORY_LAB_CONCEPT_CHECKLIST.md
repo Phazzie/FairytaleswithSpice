@@ -1,9 +1,11 @@
 # Story Lab Whole-Concept Checklist
 
 Created: 2026-07-04 07:16 EDT
-Last updated: 2026-07-16 03:14 EDT
+Last updated: 2026-12-15 09:35 EST
 
-This is the plain-status checklist for the whole Story Lab concept. It includes what is already merged, what is partially built, and what is still not done. The percentages are evidence estimates from the six-check audit artifacts in `STORY_LAB_CHECKLIST_FINDINGS/` plus this PR's doc-fix pass.
+The percentages below are a historical snapshot from 2026-07-16. They are not a current measurement. The live queue plan is `docs/plans/2026-12-15-0851-chore-working-app-queue-plan.md`. Since that snapshot, Clerk sign-in, the profile panel, opening-excerpt narration, and the atomic Postgres job write in #357 have landed. Signed-in cloud save and crash-safe jobs are still unproved.
+
+This is the plain-status checklist for the whole Story Lab concept. It includes what is already merged, what is partially built, and what is still not done. The percentages are evidence estimates from the six-check audit artifacts in `STORY_LAB_CHECKLIST_FINDINGS/` plus the July doc-fix pass.
 
 For subagent-sized future work, use `STORY_LAB_FUTURE_WORK_CHECKLIST.md`.
 
