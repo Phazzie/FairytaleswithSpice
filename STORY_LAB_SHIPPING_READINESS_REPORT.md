@@ -6,7 +6,7 @@ Created: 2026-05-28 02:43 EDT
 
 Status: shipping readiness achieved for the current Vercel Story Lab scope.
 
-Tier 1 MVP is already proven by `STORY_LAB_MVP_READINESS_REPORT.md`: production Vercel can open Story Lab, generate a Grok-backed chapter from the browser UI, and continue the saga from the browser UI.
+Tier 1 MVP is already proven by `STORY_LAB_MVP_READINESS_REPORT.md`: production Vercel can open Story Lab, generate a Grok-backed chapter from the browser UI, and continue the saga from the browser UI. That production generation evidence is historical. On 2026-12-15 the production deployment of `1509db1` opened Story Lab, and Generate Story returned "AI service temporarily unavailable" after the xAI call timed out at 40 seconds. A new generated chapter was not observed on that run.
 
 Tier 2 shipping hardening merged through PR #94:
 

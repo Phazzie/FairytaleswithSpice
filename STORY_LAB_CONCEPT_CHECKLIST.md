@@ -1,9 +1,9 @@
 # Story Lab Whole-Concept Checklist
 
 Created: 2026-07-04 07:16 EDT
-Last updated: 2026-12-15 09:35 EST
+Last updated: 2026-12-15 10:00 EST
 
-The percentages below are a historical snapshot from 2026-07-16. They are not a current measurement. The live queue plan is `docs/plans/2026-12-15-0851-chore-working-app-queue-plan.md`. Since that snapshot, Clerk sign-in, the profile panel, opening-excerpt narration, and the atomic Postgres job write in #357 have landed. Signed-in cloud save and crash-safe jobs are still unproved.
+The percentages below are a historical snapshot from 2026-07-16. They are not a current measurement. The live queue plan is `docs/plans/2026-12-15-0851-chore-working-app-queue-plan.md`. Since that snapshot, Clerk sign-in, the profile panel, opening-excerpt narration, and the atomic Postgres job write in #357 have landed. Signed-in cloud save and crash-safe jobs are still unproved. On 2026-12-15 the local create-and-continue smoke passed. The production recheck of `1509db1` opened the app, and xAI timed out before a new chapter was observed.
 
 This is the plain-status checklist for the whole Story Lab concept. It includes what is already merged, what is partially built, and what is still not done. The percentages are evidence estimates from the six-check audit artifacts in `STORY_LAB_CHECKLIST_FINDINGS/` plus the July doc-fix pass.
 

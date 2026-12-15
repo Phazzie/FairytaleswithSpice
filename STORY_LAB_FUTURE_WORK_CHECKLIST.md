@@ -1,7 +1,9 @@
 # Story Lab Future Work Checklist
 
 Created: 2026-07-04 14:33 EDT
-Last updated: 2026-07-16 03:14 EDT
+Last updated: 2026-12-15 10:00 EST
+
+The 2026-12-15 queue left one open pull request, #370, which stays held. The open issues were closed as shipped or obsolete, or parked with a comment. That disposition is in `PR70_RECOVERY_CHANGELOG.md`. The tickets below are still the unfinished product and platform work. They are not a claim that those issues are the open pull-request queue.
 
 This checklist breaks unfinished Story Lab work into coherent proof units that a subagent can execute or audit. It is not a promise that all tickets should run at once. The parent agent must explore first, choose the strategy, keep write scopes disjoint, verify test quality and results, open/merge PRs, and keep docs current.
 

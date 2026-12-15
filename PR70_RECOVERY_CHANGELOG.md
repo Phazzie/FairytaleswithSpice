@@ -4,6 +4,19 @@ Created: 2026-05-26 00:12 EDT
 
 This is the chronological work log for the PR #70 recovery. It should capture commands, decisions, self-review notes, validation results, and anything that changes the plan.
 
+## 2026-12-15 UTC - Public app proof after the queue merges
+
+Checked `main` at `1509db1`, which is the merge of #376. The open pull-request queue is #370 only. Branch `claude/project-thread-w3dej5` is still on the remote.
+
+- Root `npm test` exited 0, including `npm run test:chrome-executable`.
+- `story-generator` `CHROME_BIN=/opt/google/chrome/chrome npm test` reported `TOTAL: 373 SUCCESS`.
+- `npm run build` exited 0. `npm run build:verify` exited 0. `story-generator` `npm run build:prod` exited 0 with the existing initial-bundle and `proving-grounds.css` budget warnings.
+- `scripts/recovery/check-vercel-function-count.sh` reported `9/12`. `scripts/recovery/preflight.sh --skip-status --skip-tests --skip-build` exited 0.
+- `npm run smoke:story-lab-ui` passed in mock mode.
+- Production deployment `dpl_EL41HYBp9pMDkRQKpzZFMy6jEw7C` of `1509db1` is what `https://fairytaleswith-spice.vercel.app` served. `STORY_LAB_SMOKE_URL=https://fairytaleswith-spice.vercel.app STORY_LAB_SMOKE_LIVE=1 npm run smoke:story-lab-ui` did not observe a chapter. The function log for that request is `xAI service temporarily unavailable` after `timeout of 40000ms exceeded` (`ECONNABORTED`). The page showed "Generation failed. AI service temporarily unavailable."
+
+Signed-in cloud save and crash-safe jobs stay unproved. `viem` and `ws` stay the named `story-generator` production advisories.
+
 ## 2026-12-15 UTC - Issue dispositions for the open queue
 
 Closed #314 because the bearer-token scan shipped in #373. Closed #125 because #357 made each job-and-event write one atomic CTE. #135 stays open for idempotency keys. Closed #132 because #120 and #121 are closed unmerged and are not the queue. Closed #6 because `ErrorLoggingService` and `ErrorDisplayComponent` are already on main.
