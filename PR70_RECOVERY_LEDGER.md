@@ -18,12 +18,14 @@ Status values:
 
 | PR | Planned action | Actual status | Notes |
 |---:|---|---|---|
-| #341 | needs a human decision | In review | External-fork PR accepting a Clerk session as a fallback credential when `API_KEYS` is configured; cleanly mergeable, but CI has never run (blocked on maintainer approval for a first-time fork contributor) and Sourcery flagged the authorization-policy change as needing a human reviewer. Status comment posted 2026-09-09; see "Stale-PR triage cycle" below. |
-| #322 | rebase-and-merge (maintainer call) | In review | 35-advisory lockfile-only remediation; #318 (the Dependabot PR it unblocks) closed unmerged, replacement #327 repeats the same major-bump-bundling mistake. Status comment posted 2026-09-06; see "Stale-PR triage cycle" below. |
-| #316 | needs a human decision | In review | Bearer-token redaction rewrite; clean/green but its own description names two open decisions for the repo owner. Status comment posted 2026-09-06; see "Stale-PR triage cycle" below. |
-| #198 | close-as-superseded (maintainer call) | In review | Superseded by `STORY_LAB_LIVING_BOOK_AND_DURABLE_JOBS_EXEC_PLAN.md`, which already directs this PR be closed; branch is stale against current `main` with two ordinary merge conflicts (`AGENTS.md`, `PR70_RECOVERY_CHANGELOG.md`), not unrelated history. Three comments posted 2026-09-06 (original status comment, a disposition-source correction, and a git-ancestry retraction); see "Stale-PR triage cycle" below. |
-| #325 | close-as-superseded (maintainer call) | In review | Story Lab Cloud Account/Auth, superseded by #326/#328's shipped-and-hardened Clerk implementation; now has real merge conflicts against `main`, not just doc churn. Status comment posted 2026-09-06; see "Stale-PR triage cycle" below. |
-| #327 | needs to be split (maintainer call) | In review | Dependabot 20-update group bundling an Angular 20→22 major jump with unrelated patch/minor bumps — third grouped PR to repeat this pattern after #194 and #318. Status comment posted 2026-09-06; see "Stale-PR triage cycle" below. |
+| #370 | hold | Held | Seam-rebuild survey. Title says do not merge yet. Leave the pull request and branch `claude/project-thread-w3dej5` in place. See the 2026-12-15 queue section. |
+| #367 | close after this section | In review | 2026-09-10 stale-PR triage note. Its only file is this ledger, and it never landed. Do not merge the branch. Close after this 2026-12-15 section is on `main`. |
+| #341 | no merge | closed unmerged | Closed 2026-10-14 without merging. The Clerk-session fallback when `API_KEYS` is set was not taken. Issue #330 remains the live defect. |
+| #322 | replace from current main | In review | Lockfile-only advisory remediation. Do not rebase this conflicting branch in place. Close after a new lockfile-only pull request from current `main` merges. |
+| #316 | merge after recheck | In review | Bearer-token redaction is still the right fix on current `main`. The key-generation posture in the pull request stays a recorded non-change, not a merge blocker. |
+| #198 | close-as-superseded | In review | Two-plan freeze. Superseded by later plans on `main`. Not-taken entry recorded. Close after this section is on `main`. |
+| #325 | close-as-superseded | In review | Hosted Account Portal auth. Superseded by #326 and #328. Not-taken entry recorded. Close after this section is on `main`. |
+| #327 | replace, do not merge | In review | Dependabot group that mixes an Angular 20 to 22 bump with unrelated package bumps. Close after the lockfile-only replacement merges. Do not add `.github/dependabot.yml` in that replacement. |
 | #347 | merge | merged | This routine's own prior-cycle output (status comments on #325/#327 recorded in the ledger); docs-only, CI green, merged 2026-09-08. |
 | #343 | merge | merged | This routine's own prior-cycle output (status comments on #198/#322/#316 plus lessons-learned/exec-plan corrections); docs-only, branch updated against `main` (one-file union conflict in this ledger) to restart CI after a stale Vercel free-tier rate limit, merged 2026-09-08. |
 | #95 | merge | merged | Lockfile-only Dependabot PR updated Story Generator `picomatch` and `qs`, reducing full dev/test audit findings from seven to four. |
@@ -1807,3 +1809,143 @@ Scope per the automated stale-PR recovery routine: open PRs with no activity in 
 - Human-review flag: Sourcery's automated review explicitly marked this "Needs a human reviewer" because it changes authorization policy (a verified Clerk session becomes an alternate credential to an API key on paid Story Lab routes), warning that overly permissive session extraction/verification could let unauthorized callers reach protected routes.
 - Why not merged here: this PR modifies `enforceApiAccessControl`, the shared auth gate for paid Story Lab routes — inside the account/auth boundary risk area, outside this routine's merge/close authority regardless of CI state or mergeability.
 - Recommendation posted to the PR: needs a human decision — (1) a maintainer must approve the pending "Recovery CI" run for this fork PR (currently blocked, not failing), and (2) given Sourcery's flag, a human should specifically review the Clerk-session-fallback trust boundary (`readClerkSessionToken`'s header/cookie parsing, the `CLERK_SECRET_KEY`-backed verifier's trust assumptions, using the Clerk `userId` as the rate-limit identity) before merge. The PR is cleanly mergeable against current `main` as-is, so rebase-and-merge is viable once CI runs green and a reviewer is satisfied with the auth-fallback semantics.
+
+## Queue disposition - 2026-12-15
+
+Checked the open queue against current `main` (`3af3e57`). This section records the disposition. It does not close or merge any pull request.
+
+### PR #370 - Seam rebuild: survey and inventory
+
+- Source branch: `claude/project-thread-w3dej5`
+- Planned disposition: hold
+- Actual disposition: held, still open
+- Story-generation impact: none in this pull request. The files are an inventory and feature list for a later rebuild.
+- Accepted material: none yet
+- Not taking now: the survey itself. The title says not to merge yet.
+- Why not taking: merging or deleting it would drop the only copy of that inventory.
+- Future mining value: the keep/drop list in `seam-app/plan/INVENTORY.md` and `seam-app/plan/FEATURES.md` if a rebuild starts.
+- Files inspected: `seam-app/README.md`, `seam-app/plan/FEATURES.md`, `seam-app/plan/INVENTORY.md`
+- Files changed in recovery branch: none
+- Conflicts encountered: none. GitHub reports the pull request mergeable, with Recovery CI, SonarCloud, and Vercel green on 2026-11-28.
+- Tests/checks run: none in this slice. This is a disposition record.
+- Self-review notes: green checks are not a reason to merge a pull request that says not to merge.
+- GitHub PR closure note: do not close. Do not delete the branch.
+
+### PR #367 - Stale-PR triage cycle, 2026-09-10
+
+- Source branch: `claude/funny-bardeen-pcclaf`
+- Planned disposition: close after this section is on `main`
+- Actual disposition: still open. Do not merge.
+- Story-generation impact: none. The only file is this ledger.
+- Accepted material: the 2026-09-10 re-check found no material change for #316, #198, #322, #325, and #327. Those facts are superseded by this 2026-12-15 section.
+- Not taking now: the branch's ledger diff, which would replay a September snapshot over later ledger text.
+- Why not taking: Recovery CI on that pull request failed, and the useful sentence is already restated here.
+- Future mining value: none
+- Files inspected: pull request file list (`PR70_RECOVERY_LEDGER.md` only)
+- Files changed in recovery branch: this section
+- Conflicts encountered: not rebased. The branch is behind current `main`.
+- Tests/checks run: none. Docs-only disposition.
+- Self-review notes: closing waits until this section is on `main`, so the September note is not the only record.
+- GitHub PR closure note: close with a pointer to this section. Delete `claude/funny-bardeen-pcclaf` after the close.
+
+### PR #341 - Clerk session as a fallback credential when API_KEYS is set
+
+- Source branch: external fork, head repository gone
+- Planned disposition: no merge
+- Actual disposition: closed unmerged on 2026-10-14
+- Story-generation impact: none directly. The change was an authorization fallback on paid generation routes.
+- Accepted material: none
+- Not taking now: treating a Clerk session as a substitute for `API_KEYS` on those routes
+- Why not taking: the pull request closed without a merge, and the authorization change still needs a reviewed design. Issue #330 is the live record of the broken combination.
+- Future mining value: the fallback idea, only with a fail-closed review of `readClerkSessionToken`
+- Files inspected: prior ledger entry for #341. The head repository is null, so the branch cannot be deleted from here.
+- Files changed in recovery branch: this index correction
+- Conflicts encountered: none remaining. The pull request is closed.
+- Tests/checks run: none. The earlier entry already recorded that CI never ran.
+- Self-review notes: the index had still said "In review" after the close. This section corrects that.
+- GitHub PR closure note: already closed. Do not reopen.
+
+### PR #322 - Lockfile-only advisory remediation
+
+- Source branch: `claude/gallant-ritchie-e452yk`
+- Planned disposition: replace from current `main`, then close
+- Actual disposition: still open. Do not merge this branch.
+- Story-generation impact: none. Lockfiles only, plus a changelog entry on the branch.
+- Accepted material: the intent to clear advisories inside the ranges `package.json` already declares, without an Angular major
+- Not taking now: a hand rebase of this branch. It conflicts in `PR70_RECOVERY_CHANGELOG.md` and `story-generator/package-lock.json`.
+- Why not taking: a changelog edit does not regenerate a lockfile. A new branch from current `main` is the replacement.
+- Future mining value: the list of in-range advisory bumps, checked again with `npm audit` on current `main`
+- Files inspected: pull request file list
+- Files changed in recovery branch: none yet
+- Conflicts encountered: known from the 2026-09-06 unshallowed merge-tree. Not re-run as a merge in this docs slice.
+- Tests/checks run: `npm audit --omit=dev` on 2026-12-15 still reports root 3 high, and `story-generator` 3 critical plus 14 high. The advisories are not gone.
+- Self-review notes: do not close #322 until the replacement pull request has merged.
+- GitHub PR closure note: after the replacement merges, close and delete `claude/gallant-ritchie-e452yk`.
+
+### PR #327 - Dependabot npm_and_yarn group, 20 updates
+
+- Source branch: `dependabot/npm_and_yarn/npm_and_yarn-b1aef75340`
+- Planned disposition: do not merge. Close after the lockfile replacement merges.
+- Actual disposition: still open
+- Story-generation impact: none, unless an Angular major silently changes the app build.
+- Accepted material: none from this branch
+- Not taking now: the grouped update. It moves `@angular/*` from 20 to 22 together with unrelated package bumps, and Recovery CI failed.
+- Why not taking: this repo already refused the same mixed-major pattern on #194 and #318.
+- Future mining value: patch and minor bumps that still apply on current `main`, taken only inside the existing version ranges
+- Files inspected: `package.json`, `package-lock.json`, `story-generator/package.json`, `story-generator/package-lock.json` on the pull request
+- Files changed in recovery branch: none
+- Conflicts encountered: GitHub reported the pull request mergeable and the Recovery CI check failed.
+- Tests/checks run: none on the branch. Current `main` audit counts are in the #322 entry.
+- Self-review notes: do not add `.github/dependabot.yml` in the replacement. `main` has never had that file, and adding it would turn version updates on.
+- GitHub PR closure note: after the replacement merges, close this pull request and delete the Dependabot head. If Dependabot opens the same mixed group again, split it the same way.
+
+### PR #316 - redactBearerTokens swallowed the next word
+
+- Source branch: `claude/gallant-ritchie-mrleo7`
+- Planned disposition: merge after a recheck on current `main`
+- Actual disposition: still open
+- Story-generation impact: none. This is log redaction.
+- Accepted material: the fail-closed bearer scan from the branch, including the word-boundary guard already described in `shared/sensitiveTextRedaction.ts`
+- Not taking now: the owner posture that would require generated hex keys so the length rule can be dropped
+- Why not taking: the pull request records that posture as not taken. The array-scanner question was withdrawn in the pull request itself. The token-swallow bug is still in the scanner on `main`.
+- Future mining value: the generated-key posture, only as an operator-setup change
+- Files inspected: `shared/sensitiveTextRedaction.ts` on `main`. Pull request #315, which this branch stacked on, is merged.
+- Files changed in recovery branch: none in this docs slice
+- Conflicts encountered: GitHub reported the pull request clean against `main` on 2026-12-15.
+- Tests/checks run: not re-run in this slice. The merge slice must run `npm run test:story-lab-privacy-contracts`.
+- Self-review notes: green checks from September are not the merge. Recheck the branch, then merge.
+- GitHub PR closure note: merge, then delete `claude/gallant-ritchie-mrleo7`. `delete_branch_on_merge` is false.
+
+### PR #198 - Plan Story Lab foundation and production completion
+
+- Source branch: `recovery/story-lab-boundary-pushing-guidance`
+- Planned disposition: close as superseded
+- Actual disposition: still open. Draft. Conflicts with `main`.
+- Story-generation impact: the branch is docs, policy, and repo skills. It does not change generation code.
+- Accepted material: none from this branch. Later plans on `main` already cover the completion sequence the living-book plan tells us to keep.
+- Not taking now: see `NOT_TAKEN_FEATURE_LEDGER.md` for the two-plan freeze, the external-review skill, and the foundation and production-completion plan files that are not on `main` under those names.
+- Why not taking: `STORY_LAB_LIVING_BOOK_AND_DURABLE_JOBS_EXEC_PLAN.md` already says to close this pull request. Merging the stale docs would conflict in `AGENTS.md` and `PR70_RECOVERY_CHANGELOG.md`.
+- Future mining value: the external-review packet, if a later review policy wants a committed packet format
+- Files inspected: pull request file list
+- Files changed in recovery branch: the not-taken entry
+- Conflicts encountered: recorded in the 2026-09-06 cycle as `AGENTS.md` and `PR70_RECOVERY_CHANGELOG.md`
+- Tests/checks run: none. The last Recovery CI run on the pull request failed.
+- Self-review notes: do not merge a draft planning branch to "save" the docs.
+- GitHub PR closure note: close with a pointer to this section and the not-taken entry. Delete `recovery/story-lab-boundary-pushing-guidance`.
+
+### PR #325 - Story Lab cloud account auth via a hosted Account Portal
+
+- Source branch: `claude/zealous-rubin-5ancsn`
+- Planned disposition: close as superseded
+- Actual disposition: still open. Conflicts with `main`.
+- Story-generation impact: none in the generation prompts. The branch is account sign-in.
+- Accepted material: the production Clerk verifier path that #326 and #328 shipped by another route
+- Not taking now: the hosted Account Portal frontend, recorded in `NOT_TAKEN_FEATURE_LEDGER.md`
+- Why not taking: `main` already has `@clerk/clerk-js` sign-in. This branch conflicts in auth files, lockfiles, and the changelog.
+- Future mining value: a portal or cookie flow that does not load `@clerk/clerk-js`, if that bundle becomes a problem
+- Files inspected: pull request file list and the #326 changelog entry
+- Files changed in recovery branch: the not-taken entry
+- Conflicts encountered: GitHub reports the pull request conflicting
+- Tests/checks run: none on this branch in this slice
+- Self-review notes: do not revive the "Clerk is inert" wording. #326 wired the verifier. Live-tenant proof is still open and is a separate non-claim.
+- GitHub PR closure note: close with a pointer to #326, #328, and the not-taken entry. Delete `claude/zealous-rubin-5ancsn`.

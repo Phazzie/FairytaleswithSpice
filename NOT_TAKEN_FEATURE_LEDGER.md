@@ -890,3 +890,51 @@ Template:
   - `backend/src/routes/audioRoutes.ts`
   - `backend/src/types/contracts.ts`
   - `story-generator/src/app/contracts.ts`
+
+## PR #198 - Plan Story Lab foundation and production completion
+
+- Disposition: not taken. Close as superseded once the 2026-12-15 ledger section is on `main`.
+- Source branch: `recovery/story-lab-boundary-pushing-guidance`
+- Story-generation ideas not taken:
+  - None in code. The branch does not change prompts, engines, or chapter generation.
+- Other useful ideas not taken:
+  - A two-plan freeze that pins foundation work, then production completion, to one merge SHA.
+  - `STORY_LAB_FOUNDATION_AND_LIVING_BOOK_EXEC_PLAN.md` and `STORY_LAB_PRODUCTION_COMPLETION_EXEC_PLAN.md`. Those filenames are not on `main`.
+  - The external-review skill under `.agents/skills/fairytales-external-review/` and the committed review packet in `docs/external-review/packets/two-plan-freeze-v1.md`.
+  - The slice skill under `.agents/skills/fairytales-story-lab-slice/`.
+- Why not now:
+  - `STORY_LAB_LIVING_BOOK_AND_DURABLE_JOBS_EXEC_PLAN.md` already tells us to close this pull request and names what later commits shipped.
+  - The branch conflicts with current `AGENTS.md` and `PR70_RECOVERY_CHANGELOG.md`.
+- Future extraction notes:
+  - If a review policy wants a committed packet, start from `docs/EXTERNAL_REVIEW_POLICY.md` on that branch rather than merging the whole docs stack.
+- Source files/commits:
+  - `STORY_LAB_FOUNDATION_AND_LIVING_BOOK_EXEC_PLAN.md`
+  - `STORY_LAB_PRODUCTION_COMPLETION_EXEC_PLAN.md`
+  - `docs/EXTERNAL_REVIEW_POLICY.md`
+  - `docs/external-review/packets/two-plan-freeze-v1.md`
+  - `.agents/skills/fairytales-external-review/SKILL.md`
+  - `.agents/skills/fairytales-story-lab-slice/SKILL.md`
+
+## PR #325 - Hosted Clerk Account Portal instead of clerk-js
+
+- Disposition: not taken. Close as superseded by #326 and #328 once the 2026-12-15 ledger section is on `main`.
+- Source branch: `claude/zealous-rubin-5ancsn`
+- Story-generation ideas not taken:
+  - None. Sign-in transport only.
+- Other useful ideas not taken:
+  - A frontend that never loads `@clerk/clerk-js`.
+  - Redirect to Clerk's hosted Account Portal, with account requests sending cookies via `withCredentials` on `/api/story-lab/account/*` only.
+  - Resolving the portal URL from `/api/health` through `accountPortalConfig.ts`.
+- Why not now:
+  - #326 shipped `@clerk/backend` verification and a `@clerk/clerk-js` sign-in path. #328 hardened origin checks, sign-out, and stale responses.
+  - This branch now conflicts with those files.
+  - The portal design was the way to avoid the clerk-js bundle. It is not required for the public create-and-continue path.
+- Future extraction notes:
+  - Revisit only if the clerk-js bundle, including its wallet and payments packages, becomes a shipping problem.
+  - Keep the fail-closed rule: no portal URL and no secret key means sign-in stays unconfigured.
+- Source files/commits:
+  - `api/_lib/story-lab/auth/accountPortalConfig.ts`
+  - `api/_lib/story-lab/auth/clerkSessionVerifier.ts`
+  - `story-generator/src/app/auth.service.ts`
+  - `story-generator/src/app/account-credentials.interceptor.ts`
+  - `tests/account-portal-auth-config.test.ts`
