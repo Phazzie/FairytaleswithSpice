@@ -1814,6 +1814,8 @@ Scope per the automated stale-PR recovery routine: open PRs with no activity in 
 
 Checked the open queue against current `main` (`3af3e57`). This section records the disposition. It does not close or merge any pull request.
 
+Immediately before closing #198, #325, #367, #316, #322, or #327, compare that pull request's head SHA and file list with this section. If either changed after 2026-12-15, stop and update the disposition before closing or deleting the branch.
+
 ### PR #370 - Seam rebuild: survey and inventory
 
 - Source branch: `claude/project-thread-w3dej5`
