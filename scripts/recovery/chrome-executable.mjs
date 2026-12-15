@@ -1,9 +1,7 @@
-import { access } from 'node:fs/promises';
-import { constants } from 'node:fs';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+// Created: 2026-12-15 14:50 UTC
 
-const execFileAsync = promisify(execFile);
+import { stat } from 'node:fs/promises';
+import path from 'node:path';
 
 const ENV_KEYS = ['STORY_LAB_CHROME', 'CHROME_BIN'];
 const FIXED_CANDIDATES = [
@@ -15,25 +13,43 @@ const FIXED_CANDIDATES = [
   '/usr/bin/chromium',
   '/usr/bin/chromium-browser'
 ];
-const PATH_NAMES = ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'];
+const PATH_NAMES = [
+  'google-chrome',
+  'google-chrome-stable',
+  'chrome',
+  'chromium',
+  'chromium-browser',
+  ...(process.platform === 'win32' ? ['chrome.exe', 'chromium.exe'] : [])
+];
 
 async function pathIsExecutable(filePath) {
   try {
-    await access(filePath, constants.X_OK);
-    return true;
+    const info = await stat(filePath);
+    if (!info.isFile()) {
+      return false;
+    }
+    if (process.platform === 'win32') {
+      return true;
+    }
+    return (info.mode & 0o111) !== 0;
   } catch {
     return false;
   }
 }
 
-async function whichExecutable(name) {
-  try {
-    const { stdout } = await execFileAsync('which', [name]);
-    const found = stdout.trim().split('\n')[0];
-    return found || undefined;
-  } catch {
-    return undefined;
+async function whichExecutable(name, env = process.env) {
+  const pathValue = env.PATH || env.Path || '';
+  const delimiter = process.platform === 'win32' ? ';' : ':';
+  for (const dir of pathValue.split(delimiter)) {
+    if (!dir) {
+      continue;
+    }
+    const candidate = path.join(dir, name);
+    if (await pathIsExecutable(candidate)) {
+      return candidate;
+    }
   }
+  return undefined;
 }
 
 export async function resolveChromeExecutable({
@@ -55,7 +71,7 @@ export async function resolveChromeExecutable({
   }
 
   for (const name of PATH_NAMES) {
-    const found = await which(name);
+    const found = await which(name, env);
     if (found && await exists(found)) {
       return found;
     }

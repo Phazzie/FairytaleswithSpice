@@ -4,11 +4,19 @@ Created: 2026-05-26 00:12 EDT
 
 This is the chronological work log for the PR #70 recovery. It should capture commands, decisions, self-review notes, validation results, and anything that changes the plan.
 
+## 2026-12-15 UTC - Issue dispositions for the open queue
+
+Closed #314 because the bearer-token scan shipped in #373. Closed #125 because #357 made each job-and-event write one atomic CTE. #135 stays open for idempotency keys. Closed #132 because #120 and #121 are closed unmerged and are not the queue. Closed #6 because `ErrorLoggingService` and `ErrorDisplayComponent` are already on main.
+
+Parked with a comment, and left open: #3, #7, #8, #20, #21, #23, #27, #38, #46, #52, #126, #127, #128, #129, #130, #131, #135, #138, #153, #157, #162, #163, #165, #168, #169, #170, #296, #321, #330, #331, and #332.
+
+#20 and #46 stay open because full-chapter narration did not ship. #330, #331, and #332 stay open because they are real and out of this plan. Signed-in cloud save and crash-safe jobs stay non-claims.
+
 ## 2026-12-15 UTC - Story Lab smoke can use the installed Chrome
 
 `scripts/recovery/story-lab-browser-smoke.mjs` no longer requires `/opt/pw-browsers/chromium`. It uses `STORY_LAB_CHROME` or `CHROME_BIN` when that file is executable, then the image Chromium path, then `google-chrome` on `PATH`. If none of those exist, Playwright uses its own browser.
 
-`npm run test:chrome-executable` covers the choice. On this machine the resolver finds `/opt/google/chrome/chrome` because `/opt/pw-browsers/chromium` is absent, and Playwright launched that binary.
+`npm run test:chrome-executable` covers the choice. On this machine the resolver finds `/opt/google/chrome/chrome` because `/opt/pw-browsers/chromium` is absent, and Playwright launched that binary. A candidate has to be an executable file, so a searchable directory is skipped. `PATH` is walked directly, including the name `chrome`, without the `which` command. `README.md` records `STORY_LAB_CHROME` and `CHROME_BIN`.
 
 ## 2026-12-15 UTC - Lockfile-only advisory updates inside the declared ranges
 
