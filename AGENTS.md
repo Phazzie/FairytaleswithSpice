@@ -1,6 +1,6 @@
 # AGENTS.md - Fairytales with Spice
 
-Last updated: 2026-09-02 00:32 EDT
+Last updated: 2026-12-15 09:30 EST
 
 This file is read automatically by AI coding agents. It is the repo-level operating guide for current Story Lab platform work, recovery work, and autonomous sessions.
 
@@ -242,6 +242,8 @@ For one normal implementation PR, apply the policy in this order:
 The unpublished `feature/story-lab-auth-profile-contracts` stack has been split and merged through PR #151. The current recovery task is completion hardening: address or track review comments, resolve dependency follow-ups, prove live auth/database behavior before cloud claims, and keep durable-job claims gated on process-loss proof.
 
 The active Story Lab completion-hardening plan is `STORY_LAB_COMPLETION_HARDENING_EXEC_PLAN.md`. Use it before claiming the recovery is done, integrating live auth/database behavior, claiming durable jobs, closing the review-comment backlog, or merging dependency follow-ups.
+
+The open-queue plan is `docs/plans/2026-12-15-0851-chore-working-app-queue-plan.md`. Use it before merging or closing the current pull-request queue, and before claiming the public create-and-continue path is current.
 
 The stricter final merge, test-quality, and PR-review audit plan is `STORY_LAB_FINAL_MERGE_AUDIT_EXEC_PLAN.md`. Use it before claiming all local work is merged, the last 40 PRs have been audited, review comments are handled, critical behavior has meaningful test proof, or the overall Story Lab recovery goal is complete.
 
