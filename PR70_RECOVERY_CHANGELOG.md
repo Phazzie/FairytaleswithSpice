@@ -16,7 +16,7 @@ Root production audit is clean. `axios` is 1.22.0, `form-data` is 4.0.7, and `fo
 
 No `.github/dependabot.yml` was added.
 
-Validation: root `npm test` passed. `story-generator` `npm ci --ignore-scripts` passed. `npm run build:prod` completed with the existing bundle-budget warnings.
+Validation: root `npm test` passed. `story-generator` `npm ci --ignore-scripts` passed. `npm run build` and `npm run build:prod` completed with the existing bundle-budget warnings. `scripts/recovery/check-vercel-function-count.sh` reported `9/12`. The shipping report and `MVP_TO_SHIPPING_EXEC_PLAN.md` no longer say the current `story-generator` production audit is zero. `STORY_LAB_DEMO_SHIPPING_EXEC_PLAN.md` does not make that claim.
 
 ## 2026-12-15 UTC - Queue dispositions recorded before any close
 

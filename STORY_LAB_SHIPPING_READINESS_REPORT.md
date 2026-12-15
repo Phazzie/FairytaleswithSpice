@@ -35,10 +35,7 @@ Dependabot PR #88 is closed as superseded by PR #94. Follow-up Dependabot PR #95
 - The MVP path has production browser evidence with real Grok-backed generation and continuation.
 - The local browser smoke is repeatable through `npm run smoke:story-lab-ui`.
 - Debug/recovery UI is hidden from normal users by default and remains reachable with `?debug=1`.
-- Runtime dependency audit is clean after this branch's dependency update:
-  - root `npm audit --omit=dev --json`: zero vulnerabilities,
-  - `story-generator` `npm audit --omit=dev --json`: zero vulnerabilities,
-  - `story-generator` `npm audit --omit=dev --omit=optional --json`: zero vulnerabilities.
+- Root production audit is clean after the 2026-12-15 lockfile update. `story-generator` production audit is not clean: `npm audit --omit=dev` still reports two high advisories, `viem` and `ws`. The May zero-vulnerability result below is historical.
 
 ## What Is Not Safe To Promise Yet
 
@@ -84,7 +81,7 @@ cd story-generator && npm audit --omit=dev --json
 cd story-generator && npm audit --omit=dev --omit=optional --json
 ```
 
-All three commands reported zero vulnerabilities during branch triage.
+All three commands reported zero vulnerabilities during the May 2026 branch triage. The 2026-12-15 remeasure does not. Root production audit is clean. `story-generator` production audit still reports high advisories in `viem` and `ws`.
 
 Remaining full-audit result:
 
