@@ -12,6 +12,8 @@ Parked with a comment, and left open: #3, #7, #8, #20, #21, #23, #27, #38, #46, 
 
 #20 and #46 stay open because full-chapter narration did not ship. #330, #331, and #332 stay open because they are real and out of this plan. Signed-in cloud save and crash-safe jobs stay non-claims.
 
+#322 and #327 are closed. Their branches are deleted. #374 is the replacement on main. #367 is closed and `claude/funny-bardeen-pcclaf` is deleted. #370 stays open.
+
 ## 2026-12-15 UTC - Story Lab smoke can use the installed Chrome
 
 `scripts/recovery/story-lab-browser-smoke.mjs` no longer requires `/opt/pw-browsers/chromium`. It uses `STORY_LAB_CHROME` or `CHROME_BIN` when that file is executable, then the image Chromium path, then `google-chrome` on `PATH`. If none of those exist, Playwright uses its own browser.
