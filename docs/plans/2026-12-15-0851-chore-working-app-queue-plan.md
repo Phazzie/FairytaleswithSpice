@@ -9,6 +9,8 @@ execution: code
 
 # Working App Queue - Plan
 
+Created: 2026-12-15 08:51 EST
+
 ## Goal Capsule
 
 - **Objective:** A reader can create a Story Lab chapter and continue it from the public app, on a `main` branch whose open pull requests are only the ones still intentionally held, and whose blocking debt is either fixed on `main` or written down as retired.
@@ -117,7 +119,7 @@ These bets were not confirmed in conversation. They are how this plan fills the 
 - "Deleted" means the pull request is closed and its same-repo head branch is removed. Merged history stays.
 - "Dealt with" for an issue that does not block the public story path means a written disposition, not an implementation.
 - "Working" means R8 and R9. A live Grok smoke is extra evidence when `XAI_API_KEY` is present. It is not required to call the local path working.
-- GitHub Actions may be billing-locked. Depot CI in `.depot/workflows/ci.yml` is the gate that must pass. A missing GitHub Actions run is not, by itself, a reason to block.
+- The required remote check is Recovery CI when that job reports. Depot CI counts only when a Depot check is reported on the pull request. A missing Depot result is not a pass and is not a blocker.
 
 ### High-Level Technical Design
 
@@ -137,7 +139,7 @@ flowchart TB
 
 ### Sequencing
 
-U1 lands the written reasons. U2 and U3 can proceed after U1's entries for the pull requests they close or supersede. U4 runs only after U2 and U3 have merged. U5 can run beside U2. U6 runs after the closes, so issue comments can name the merged pull requests. U7 is last.
+U1 lands the written reasons. U2 is already on `main` as #373. U3 can proceed after U1's entries for the pull requests it supersedes. U4 runs only after U3 has merged. U5 edits `PR70_RECOVERY_CHANGELOG.md` only after U2's changelog entry is on `main`. U6 runs after the closes. U7 is last.
 
 ### Risks
 
@@ -165,22 +167,21 @@ U1 lands the written reasons. U2 and U3 can proceed after U1's entries for the p
   - Error path: a close comment is not posted in this unit. The GitHub pull requests stay open.
 - **Verification:** The ledger and not-taken files name the successor or the reason for each pull request U4 will close. `git diff --check` is clean.
 
-### U2. Merge the bearer redaction fix
+### U2. Land the bearer redaction fix
 
 - **Goal:** Bearer tokens in logs are redacted, and words that only contain those letters are not.
 - **Requirements:** R4
-- **Dependencies:** U1
-- **Files:** `shared/sensitiveTextRedaction.ts`, `tests/log-redaction.test.ts`, `SECURITY_IMPLEMENTATION_GUIDE.md`, `PR70_RECOVERY_CHANGELOG.md`
-- **Approach:** Bring #316 onto current `origin/main`. Keep the fail-closed token scan from that branch. Do not add a requirement that operators must generate keys. Keep the existing length behavior the pull request already settled in code. Merge when the redaction tests pass and the branch is free of conflicts.
-- **Execution note:** Add or keep a characterization test for `torchbearer` and for a real `Bearer` token before changing the scanner further.
-- **Patterns to follow:** The boundary comment already in `redactBearerTokens` and the cases in `tests/log-redaction.test.ts`.
+- **Dependencies:** none. This unit landed as #373, merge commit `82e2d2b`.
+- **Files:** `shared/sensitiveTextRedaction.ts`, `tests/log-redaction.test.ts`, `SECURITY_IMPLEMENTATION_GUIDE.md`, `PR70_RECOVERY_CHANGELOG.md`, `PR70_RECOVERY_LEDGER.md`
+- **Approach:** #373 took the scanner and tests from #316 and left that branch unmerged because its changelog replayed September history. Do not merge #316 as well. After #373 is on `main`, set the #316 ledger row to closed-as-replaced and close #316. The generated-key posture stays a recorded non-change. `main` already had a word-boundary guard. #373 is the reviewed scanner, including the case where an ordinary word follows a standalone `bearer`.
+- **Patterns to follow:** The cases in `tests/log-redaction.test.ts`.
 - **Test scenarios:**
   - Happy path: `Authorization: Bearer sk-live-secret` redacts the token and leaves the label.
   - Edge case: `torchbearer` and `forbearer` stay intact, including their following word.
-  - Edge case: a fifteen-letter ordinary word and a generated hex key still follow the behavior #316 already tested. Do not invent a new length cutoff in this unit.
+  - Edge case: `the bearer announced victory` keeps `announced` when no authorization field name introduces it.
   - Error path: a line with `bearer` and no following token is unchanged apart from case-preserving the marker.
-  - Integration: `npm run test:story-lab-privacy-contracts` still passes, because that script runs `tests/log-redaction.test.ts` with the other privacy checks.
-- **Verification:** #316 is merged to `origin/main`. Issue #314 can be closed from that merge. The posture note remains a non-change.
+  - Integration: `npm run test:story-lab-privacy-contracts` still passes.
+- **Verification:** #373 is on `origin/main`. The #316 ledger row no longer says in review. Issue #314 can be closed from #373.
 
 ### U3. Replace advisory lockfiles
 
@@ -188,13 +189,13 @@ U1 lands the written reasons. U2 and U3 can proceed after U1's entries for the p
 - **Requirements:** R5
 - **Dependencies:** U1
 - **Files:** `package-lock.json`, `story-generator/package-lock.json`, `PR70_RECOVERY_CHANGELOG.md`, `PR70_RECOVERY_LEDGER.md`
-- **Approach:** Branch from current `origin/main`. Regenerate lockfiles so `npm ci` succeeds in both package roots and `npm audit --omit=dev` no longer reports the high and critical advisories that are fixable inside the existing ranges. If a fix requires a manifest range change, stop that package and record it. Do not bump `@angular/*` to 22. Do not add `.github/dependabot.yml`. Open the lockfile change as its own pull request. After it merges, close #322 and #327 with a comment that names the replacement.
+- **Approach:** Branch from current `origin/main`. Regenerate lockfiles so `npm ci` succeeds in both package roots and the high and critical advisories that are fixable inside the existing ranges are cleared. If a fix requires a manifest range change, stop that package and record it. Do not bump `@angular/*` to 22. Do not add `.github/dependabot.yml`. One replacement pull request only. If `npm ci` fails, repair that same pull request. Do not open a second replacement until the failed one is closed and its branch is deleted. A nonzero `npm audit --omit=dev` exit is acceptable when every remaining advisory is named in the changelog. After the replacement merges, close #322 and #327 with a comment that names it.
 - **Execution note:** This is packaging. Prove it with `npm ci` and `npm audit --omit=dev` in both roots, then the root test suite. Do not hand-edit a lockfile.
 - **Patterns to follow:** The split-first note in `LESSONS_LEARNED.md` and the lockfile-only intent described on #322.
 - **Test scenarios:**
   - Happy path: both `npm ci` runs succeed on the new lockfiles, and high plus critical audit counts drop for advisories that were in range.
   - Edge case: `package.json` and `story-generator/package.json` dependency ranges do not move to Angular 22. A lockfile-only fix that cannot clear one advisory leaves that advisory listed in the changelog as remaining.
-  - Error path: if `npm ci` fails, the pull request does not merge and #327 stays open.
+  - Error path: if `npm ci` fails, that replacement stays the only open replacement and #327 stays open. A second replacement is not opened.
   - Integration: root `npm test` and `story-generator` production build still pass on the new lockfiles.
 - **Verification:** The replacement is on `origin/main`. #322 and #327 are closed with the replacement number in the comment. Angular on `story-generator/package.json` is still the 20.x line.
 
@@ -204,7 +205,7 @@ U1 lands the written reasons. U2 and U3 can proceed after U1's entries for the p
 - **Requirements:** R1, R2, R3
 - **Dependencies:** U1. Closing #322 and #327 also waits on U3. Deleting the #316 branch also waits on U2.
 - **Files:** `PR70_RECOVERY_LEDGER.md`, `PR70_RECOVERY_CHANGELOG.md`
-- **Approach:** Close #198, #325, and #367 with a comment that points at the ledger entry. Close #322 and #327 only if U3 has merged. Delete the same-repo branches named in KTD5. Do not close #370 and do not delete its branch. If U2 merged, delete `claude/gallant-ritchie-mrleo7` as branch hygiene. List open pull requests again after the last close.
+- **Approach:** Immediately before each close, compare that pull request's head SHA and file list with the ones recorded on 2026-12-15. If either changed, stop and update the ledger before closing. Close #198, #325, and #367 with a comment that points at the ledger entry. Close #316 after #373, without merging its branch. Close #322 and #327 only if U3 has merged. Delete the same-repo branches named in KTD5. Do not close #370 and do not delete its branch. List open pull requests again after the last close.
 - **Patterns to follow:** `AGENTS.md` rule that a pull request is closed only after accepted and not-taken material is recorded.
 - **Test scenarios:**
   - Happy path: `gh pr list --state open` shows #370 and no longer shows #198, #322, #325, #327, or #367.
@@ -216,9 +217,9 @@ U1 lands the written reasons. U2 and U3 can proceed after U1's entries for the p
 
 - **Goal:** A maintainer reading the active status pages does not learn a false deferral or a false in-review state.
 - **Requirements:** R6, R9
-- **Dependencies:** none
-- **Files:** `STORY_LAB_SHIPPING_READINESS_REPORT.md`, `STORY_LAB_COMPLETION_HARDENING_EXEC_PLAN.md`, `STORY_LAB_LIVING_BOOK_AND_DURABLE_JOBS_EXEC_PLAN.md`, `STORY_LAB_CONCEPT_CHECKLIST.md`, `PR70_RECOVERY_LEDGER.md`, `PR70_RECOVERY_CHANGELOG.md`
-- **Approach:** In the shipping report, replace the audio-deferred promise with the opening-excerpt preview and the still-deferred full chapter. In the completion plan and in `STORY_LAB_LIVING_BOOK_AND_DURABLE_JOBS_EXEC_PLAN.md`, mark the #357 atomic job write as merged and leave the Neon lost-response ambiguity and #135 open. On the concept checklist, add a dated note that the July percentages are a historical snapshot and point at this plan for the queue. Do not recalculate a new maturity percentage without a new audit. The #341 ledger correction may already be done in U1. Do not edit `AGENTS.md` unless a publication rule itself changes.
+- **Dependencies:** U2, so the changelog edit does not race #373.
+- **Files:** `STORY_LAB_SHIPPING_READINESS_REPORT.md`, `STORY_LAB_COMPLETION_HARDENING_EXEC_PLAN.md`, `STORY_LAB_LIVING_BOOK_AND_DURABLE_JOBS_EXEC_PLAN.md`, `STORY_LAB_CONCEPT_CHECKLIST.md`, `PR70_RECOVERY_LEDGER.md`, `PR70_RECOVERY_CHANGELOG.md`, `AGENTS.md`
+- **Approach:** In the shipping report, replace the audio-deferred promise with the opening-excerpt preview and the still-deferred full chapter. In the completion plan and in `STORY_LAB_LIVING_BOOK_AND_DURABLE_JOBS_EXEC_PLAN.md`, mark the #357 atomic job write as merged, replace the sentence that still says `createJob()` uses two unwrapped queries, and leave the Neon lost-response ambiguity and #135 open. On the concept checklist, add a dated note that the July percentages are a historical snapshot and point at this plan for the queue. Do not recalculate a new maturity percentage without a new audit. The #341 ledger correction may already be done in U1. Add one pointer in `AGENTS.md` to this plan and update that file's timestamp. Historical not-taken entries that say audio was deferred stay as history.
 - **Patterns to follow:** Forward corrections in `PR70_RECOVERY_CHANGELOG.md`, which add a new entry instead of rewriting an old one.
 - **Test scenarios:**
   - Happy path: a search of the three status files no longer tells a new reader that audio work is entirely deferred or that #357 is unmerged.
@@ -238,7 +239,7 @@ U1 lands the written reasons. U2 and U3 can proceed after U1's entries for the p
   - If #6's error logger is already on `main`, close it as shipped instead of parking it.
 - **Patterns to follow:** Issue comments that name a merged pull request or a plan non-claim, rather than a bare "won't do".
 - **Test scenarios:**
-  - Happy path: `gh issue list --state open` no longer includes #314, #125, or #132, and every remaining issue has a new comment from this work.
+  - Happy path: `gh issue list --state open --limit 100` no longer includes #314, #125, or #132, and every remaining issue has a new comment from this work.
   - Edge case: #20 stays open because full-chapter narration is not shipped.
   - Error path: an issue is not closed as shipped when the confirming file or pull request cannot be cited.
 - **Verification:** R7 is true. The changelog lists the closes and the parked set.
@@ -266,7 +267,7 @@ U1 lands the written reasons. U2 and U3 can proceed after U1's entries for the p
 | Whitespace | `git diff --check` | U1, U5 |
 | Redaction and privacy | `npm run test:story-lab-privacy-contracts` | U2 |
 | Install | `npm ci` at the repo root and in `story-generator` | U3, U7 |
-| Advisory count | `npm audit --omit=dev` in both package roots | U3 |
+| Advisory count | `npm audit --omit=dev` in both package roots. A nonzero exit is acceptable only when every remaining advisory is named in the changelog. | U3 |
 | Root tests | `npm test` | U3, U7 |
 | Angular tests | `npm test` in `story-generator` with watch off and `ChromeHeadlessNoSandbox` | U7 |
 | App build | `npm run build` and `npm run build:verify` | U7 |
@@ -275,7 +276,7 @@ U1 lands the written reasons. U2 and U3 can proceed after U1's entries for the p
 | Public story smoke | `STORY_LAB_SMOKE_URL=https://fairytaleswith-spice.vercel.app STORY_LAB_SMOKE_LIVE=1 npm run smoke:story-lab-ui` after that URL serves the merged `main` | U7 |
 | Non-test preflight | `scripts/recovery/preflight.sh --skip-status --skip-tests --skip-build` | U7 |
 | Publish gate | `npm run recovery:finish` | after U4 and U7 |
-| Queue | `gh pr list --state open` and `gh issue list --state open` | U4, U6 |
+| Queue | `gh pr list --state open` and `gh issue list --state open --limit 100` | U4, U6 |
 
 The required remote check is the Recovery CI job `Validate Vercel recovery build` when that job reports. If it fails in a few seconds with no steps, record the billing lock and use this local contract. Do not block on a Depot check unless one is reported on the pull request.
 
