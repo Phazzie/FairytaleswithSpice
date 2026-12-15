@@ -43,7 +43,7 @@ Dependabot PR #88 is closed as superseded by PR #94. Follow-up Dependabot PR #95
 ## What Is Not Safe To Promise Yet
 
 - Do not promise durable long-term story memory. Current Story Lab continuity/state is client-carried and heuristic.
-- Do not promise audio. Audio remains deferred and inactive for this recovery.
+- Do not promise full-chapter narration. Opening-excerpt WAV preview shipped in #323. Full-chapter narration and the Story Lab `'audio'` job kind stay deferred.
 - Do not promise DigitalOcean deployment. Docker/DigitalOcean files are historical unless deliberately revived later.
 - Do not promise a totally clean full dev audit. Full `story-generator npm audit --json` still reports four dev/test-toolchain findings under Karma/socket tooling:
   - `engine.io` via `ws`,
