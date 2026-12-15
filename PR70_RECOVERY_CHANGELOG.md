@@ -4,6 +4,18 @@ Created: 2026-05-26 00:12 EDT
 
 This is the chronological work log for the PR #70 recovery. It should capture commands, decisions, self-review notes, validation results, and anything that changes the plan.
 
+## 2026-12-15 UTC - Queue dispositions recorded before any close
+
+Recorded the open pull-request queue in `PR70_RECOVERY_LEDGER.md` and mined #198 and #325 in `NOT_TAKEN_FEATURE_LEDGER.md`. No pull request was merged, closed, or deleted in this slice. A close waits on a fresh check of that pull request's head SHA and file list. If either moved after this review, the disposition is updated before the close.
+
+- #370 stays open, including `claude/project-thread-w3dej5`.
+- #316's redaction code is the right fix. It landed as #373. Close #316 after this ledger section is on `main`. Do not merge the old branch. The generated-key posture stays untaken.
+- #322 and #327 wait on a new lockfile-only pull request from current `main`. This slice does not add `.github/dependabot.yml`.
+- #198, #325, and #367 are ready to close once this section is on `main`, after a fresh check that their head SHA and file list have not moved.
+- #341 was already closed unmerged on 2026-10-14. The index had still said in review.
+
+`npm audit --omit=dev` on this date still reports root 3 high, and `story-generator` 3 critical plus 14 high. That count is why #322's intent is still live. `git rev-parse --is-shallow-repository` was `false`.
+
 ## 2026-12-15 UTC - Correct status claims that contradicted main
 
 The shipping report no longer says audio is entirely deferred. Opening-excerpt preview shipped in #323. Full-chapter narration and the Story Lab `'audio'` job kind stay deferred.
