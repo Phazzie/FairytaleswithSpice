@@ -4,6 +4,20 @@ Created: 2026-05-26 00:12 EDT
 
 This is the chronological work log for the PR #70 recovery. It should capture commands, decisions, self-review notes, validation results, and anything that changes the plan.
 
+## 2026-12-15 UTC - Lockfile-only advisory updates inside the declared ranges
+
+Regenerated both lockfiles from current `main` without editing `package.json` and without moving Angular to 22. This is the replacement for #322 and #327. Those pull requests stay open until this one merges.
+
+Root production audit is clean. `axios` is 1.22.0, `form-data` is 4.0.7, and `follow-redirects` is 1.16.3.
+
+`story-generator` stays on Angular 20. Runtime packages resolve to 20.3.36, and the CLI, build, and SSR packages resolve to 20.3.43, which the existing `^20.3.22` and `^20.3.26` ranges already allow. `@clerk/clerk-js` resolves to 6.50.4 inside `^6.31.0`. `axios` is 1.22.0 and `express` is 5.3.0.
+
+`npm audit --omit=dev` in `story-generator` still reports two high advisories, `viem` and `ws`. Clearing them was not possible inside the current parent ranges without a breaking bump, so they stay.
+
+No `.github/dependabot.yml` was added.
+
+Validation: root `npm test` passed. `story-generator` `npm ci --ignore-scripts` passed. `npm run build` and `npm run build:prod` completed with the existing bundle-budget warnings. `scripts/recovery/check-vercel-function-count.sh` reported `9/12`. The shipping report and `MVP_TO_SHIPPING_EXEC_PLAN.md` no longer say the current `story-generator` production audit is zero. `STORY_LAB_DEMO_SHIPPING_EXEC_PLAN.md` does not make that claim.
+
 ## 2026-12-15 UTC - Queue dispositions recorded before any close
 
 Recorded the open pull-request queue in `PR70_RECOVERY_LEDGER.md` and mined #198 and #325 in `NOT_TAKEN_FEATURE_LEDGER.md`. No pull request was merged, closed, or deleted in this slice. A close waits on a fresh check of that pull request's head SHA and file list. If either moved after this review, the disposition is updated before the close.
