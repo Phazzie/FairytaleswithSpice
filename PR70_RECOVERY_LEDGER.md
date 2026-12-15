@@ -22,7 +22,7 @@ Status values:
 | #367 | close after this section | In review | 2026-09-10 stale-PR triage note. Its only file is this ledger, and it never landed. Do not merge the branch. Close after this 2026-12-15 section is on `main`. |
 | #341 | no merge | closed unmerged | Closed 2026-10-14 without merging. The Clerk-session fallback when `API_KEYS` is set was not taken. Issue #330 remains the live defect. |
 | #322 | replace from current main | In review | Lockfile-only advisory remediation. Do not rebase this conflicting branch in place. Close after a new lockfile-only pull request from current `main` merges. |
-| #316 | merge after recheck | In review | Bearer-token redaction is still the right fix on current `main`. The key-generation posture in the pull request stays a recorded non-change, not a merge blocker. |
+| #316 | take the code, do not merge the branch | In review | Bearer-token redaction is still the right fix. A clean trial merge onto `3af3e57` succeeded, and the branch's changelog would replay about a thousand lines of September history. Take the redaction files on a new branch. Close #316 after that lands. The key-generation posture stays a recorded non-change. |
 | #198 | close-as-superseded | In review | Two-plan freeze. Superseded by later plans on `main`. Not-taken entry recorded. Close after this section is on `main`. |
 | #325 | close-as-superseded | In review | Hosted Account Portal auth. Superseded by #326 and #328. Not-taken entry recorded. Close after this section is on `main`. |
 | #327 | replace, do not merge | In review | Dependabot group that mixes an Angular 20 to 22 bump with unrelated package bumps. Close after the lockfile-only replacement merges. Do not add `.github/dependabot.yml` in that replacement. |
@@ -1902,8 +1902,8 @@ Checked the open queue against current `main` (`3af3e57`). This section records 
 ### PR #316 - redactBearerTokens swallowed the next word
 
 - Source branch: `claude/gallant-ritchie-mrleo7`
-- Planned disposition: merge after a recheck on current `main`
-- Actual disposition: still open
+- Planned disposition: take the redaction files on a new branch. Do not merge `claude/gallant-ritchie-mrleo7`.
+- Actual disposition: still open. A clean trial merge onto `3af3e57` succeeded. The branch changelog adds about a thousand lines, including a September entry that still says #316 is not merged. That history is why the branch itself stays unmerged.
 - Story-generation impact: none. This is log redaction.
 - Accepted material: the fail-closed bearer scan from the branch, including the word-boundary guard already described in `shared/sensitiveTextRedaction.ts`
 - Not taking now: the owner posture that would require generated hex keys so the length rule can be dropped
@@ -1914,7 +1914,7 @@ Checked the open queue against current `main` (`3af3e57`). This section records 
 - Conflicts encountered: GitHub reported the pull request clean against `main` on 2026-12-15.
 - Tests/checks run: not re-run in this slice. The merge slice must run `npm run test:story-lab-privacy-contracts`.
 - Self-review notes: green checks from September are not the merge. Recheck the branch, then merge.
-- GitHub PR closure note: merge, then delete `claude/gallant-ritchie-mrleo7`. `delete_branch_on_merge` is false.
+- GitHub PR closure note: after the replacement redaction pull request merges, close #316 and delete `claude/gallant-ritchie-mrleo7`. Do not merge the branch as well.
 
 ### PR #198 - Plan Story Lab foundation and production completion
 
