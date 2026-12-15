@@ -334,6 +334,9 @@ cd api && npm test
 cd tests && npm run test:integration
 ```
 
+### **Story Lab browser smoke**
+`npm run smoke:story-lab-ui` drives the built Story Lab UI. It launches an installed Chrome or Chromium. Set `STORY_LAB_CHROME` or `CHROME_BIN` to that binary when it is not on `PATH`. The value has to be an executable file. A directory is ignored. `STORY_LAB_SMOKE_URL` points the same script at an already running app.
+
 ## 🤝 Contributing
 
 1. **Fork the repository**

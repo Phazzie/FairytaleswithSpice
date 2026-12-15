@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
+import { resolveChromeExecutable } from './chrome-executable.mjs';
 
 const rootDir = process.cwd();
 const outputDir = path.join(rootDir, 'tmp', 'story-lab-smoke');
@@ -309,11 +310,15 @@ async function runSmoke() {
   let browser;
   let page;
   try {
-    browser = await chromium.launch({ headless: true, executablePath: '/opt/pw-browsers/chromium' });
+    const executablePath = await resolveChromeExecutable();
+    browser = await chromium.launch({
+      headless: true,
+      ...(executablePath ? { executablePath } : {})
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(
-      `Unable to launch Chromium for browser smoke. Run "npx playwright install chromium" and retry. Original error: ${message}`
+      `Unable to launch Chromium for browser smoke. Set CHROME_BIN to an installed Chrome, or run "npx playwright install chromium" and retry. Original error: ${message}`
     );
   }
 
