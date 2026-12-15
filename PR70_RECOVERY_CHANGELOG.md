@@ -4,6 +4,12 @@ Created: 2026-05-26 00:12 EDT
 
 This is the chronological work log for the PR #70 recovery. It should capture commands, decisions, self-review notes, validation results, and anything that changes the plan.
 
+## 2026-12-15 UTC - Story Lab smoke can use the installed Chrome
+
+`scripts/recovery/story-lab-browser-smoke.mjs` no longer requires `/opt/pw-browsers/chromium`. It uses `STORY_LAB_CHROME` or `CHROME_BIN` when that file is executable, then the image Chromium path, then `google-chrome` on `PATH`. If none of those exist, Playwright uses its own browser.
+
+`npm run test:chrome-executable` covers the choice. On this machine the resolver finds `/opt/google/chrome/chrome` because `/opt/pw-browsers/chromium` is absent, and Playwright launched that binary.
+
 ## 2026-12-15 UTC - Lockfile-only advisory updates inside the declared ranges
 
 Regenerated both lockfiles from current `main` without editing `package.json` and without moving Angular to 22. This is the replacement for #322 and #327. Those pull requests stay open until this one merges.
