@@ -3,6 +3,7 @@
 import { getRemainingRequestBudgetMs } from '../config/xaiConfig';
 import { logWarn } from '../utils/logger';
 import {
+  CLAUDE_WINDOW_SLACK_MS,
   MIN_CLAUDE_FALLBACK_TIMEOUT_MS,
   canLeaveXaiForClaude,
   claudeFallbackFailedMessage,
@@ -49,8 +50,16 @@ export async function generateWithTextProviders(input: {
     throw new Error('The AI story engine is not configured for this deployment. Set XAI_API_KEY or ANTHROPIC_API_KEY before generating stories.');
   }
 
+  const xaiRequest = claudeReady
+    ? requestReservingClaude(input.request, startedAtMs)
+    : input.request;
+
+  if (!xaiRequest) {
+    return generateWithClaude(input.claudeClient, input.request, startedAtMs);
+  }
+
   try {
-    return await input.xaiClient.generateText(input.request);
+    return await input.xaiClient.generateText(xaiRequest);
   } catch (error) {
     const kind = failureKindOf(error);
     if (!claudeReady || !canLeaveXaiForClaude(kind)) {
@@ -88,6 +97,29 @@ export async function generateWithTextProviders(input: {
       throw new Error(claudeFallbackFailedMessage(kind));
     }
   }
+}
+
+export function xaiTimeoutReservingClaude(requestedTimeoutMs: number, remainingMs: number): number | null {
+  const budget = remainingMs - MIN_CLAUDE_FALLBACK_TIMEOUT_MS - CLAUDE_WINDOW_SLACK_MS;
+  if (budget < MIN_XAI_FALLBACK_TIMEOUT_MS) {
+    return null;
+  }
+
+  return Math.min(requestedTimeoutMs, budget);
+}
+
+function requestReservingClaude(request: XaiTextRequest, startedAtMs: number): XaiTextRequest | null {
+  const timeoutMs = xaiTimeoutReservingClaude(request.timeoutMs, getRemainingRequestBudgetMs(startedAtMs));
+  if (timeoutMs === null) {
+    return null;
+  }
+
+  return {
+    ...request,
+    timeoutMs,
+    fallbackTimeoutMs: 0,
+    allowFallback: false
+  };
 }
 
 function failureKindOf(error: unknown): ProviderFailureKind {

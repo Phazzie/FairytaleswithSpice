@@ -4,6 +4,12 @@ export type ProviderFailureKind = 'credits' | 'rate_limit' | 'auth' | 'timed_out
 
 export const MIN_CLAUDE_FALLBACK_TIMEOUT_MS = 15000;
 
+/**
+ * Held back from the xAI attempt, on top of the Claude minimum, so a timeout
+ * that lands a millisecond late still leaves Claude a full window.
+ */
+export const CLAUDE_WINDOW_SLACK_MS = 2000;
+
 const CREDIT_TEXT = /credit|quota|billing|payment|insufficient_quota|spend limit|out of funds|exceeded your current quota/i;
 
 export function classifyProviderFailure(error: unknown): ProviderFailureKind {

@@ -8,7 +8,7 @@ This is the chronological work log for the PR #70 recovery. It should capture co
 
 Story generation still asks xAI first. A credit rejection, rate limit, rejected key, or an xAI call that does not answer is no longer collapsed into "AI service temporarily unavailable" before the caller can tell what happened. When `ANTHROPIC_API_KEY` is set and the function window still has at least 15 seconds, Claude writes that chapter. `STORY_LAB_TEXT_PROVIDER=claude` skips xAI. A deployment with neither key still fails closed in production, and the message names both keys.
 
-The 2026-12-15 production failure on `1509db1` was a 40 second xAI abort, not a credit payload. A credit response returns immediately, so Claude still has the rest of the 60 second function window. A full 40 second abort leaves about 15 seconds, which is the minimum Claude attempt.
+The 2026-12-15 production failure on `1509db1` was a 40 second xAI abort, not a credit payload. When Claude is configured, the xAI attempt is shortened by the 15 second Claude minimum plus 2 seconds of slack, and xAI's own fast-profile retry is turned off for that call, so a full xAI timeout still leaves Claude its window.
 
 Validation: `npm run test:text-provider-fallback`. Credit failures do not spend the xAI fast-profile retry.
 

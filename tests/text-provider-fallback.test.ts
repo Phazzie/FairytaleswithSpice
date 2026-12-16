@@ -3,7 +3,7 @@
 
 import assert from 'node:assert/strict';
 import { classifyProviderFailure, isXaiProfileRetryable } from '../api/_lib/services/providerFailure';
-import { generateWithTextProviders } from '../api/_lib/services/textGenerationFallback';
+import { generateWithTextProviders, xaiTimeoutReservingClaude } from '../api/_lib/services/textGenerationFallback';
 import { TextProviderError } from '../api/_lib/services/xaiTextClient';
 import type { XaiTextRequest, XaiTextResponse } from '../api/_lib/services/xaiTextClient';
 
@@ -133,6 +133,39 @@ assert.equal(
 
   assert.equal(xaiCalls, 0, 'STORY_LAB_TEXT_PROVIDER=claude should skip xAI');
   assert.equal(response.text, 'Only Claude.');
+}
+
+assert.equal(xaiTimeoutReservingClaude(40000, 55000), 38000, 'a 55 second window must keep 15 seconds plus 2 seconds of slack for Claude');
+assert.equal(xaiTimeoutReservingClaude(40000, 15000), null, 'no xAI attempt should start when Claude would have less than its minimum');
+
+{
+  let seenTimeoutMs = 0;
+  let sawFastRetry = true;
+  let claudeCalls = 0;
+  const response = await generateWithTextProviders({
+    env: { ANTHROPIC_API_KEY: 'claude-test', STORY_LAB_TEXT_PROVIDER: 'auto' },
+    xaiClient: {
+      hasApiKey: () => true,
+      generateText: async (candidate) => {
+        seenTimeoutMs = candidate.timeoutMs;
+        sawFastRetry = candidate.allowFallback !== false;
+        throw new TextProviderError('timed_out', 'xAI service temporarily unavailable');
+      }
+    },
+    claudeClient: {
+      hasApiKey: () => true,
+      generateText: async () => {
+        claudeCalls += 1;
+        return { text: 'Claude after the reserved window.', model: 'claude-sonnet-4-5', latencyMs: 1 };
+      }
+    },
+    request: request()
+  });
+
+  assert.equal(sawFastRetry, false, 'the xAI fast-profile retry must not spend the Claude window');
+  assert.ok(seenTimeoutMs > 0 && seenTimeoutMs <= 38000, `xAI timeout should be at most 38000ms, got ${seenTimeoutMs}`);
+  assert.equal(claudeCalls, 1, 'a timeout inside the reserved xAI budget should still reach Claude');
+  assert.equal(response.text, 'Claude after the reserved window.');
 }
 
 console.log('Text provider fallback tests passed');
