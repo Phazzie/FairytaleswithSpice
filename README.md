@@ -67,8 +67,12 @@ cd story-generator && npm install && cd ..
 ### 3. Environment Setup
 Create a `.env` file in the root directory:
 ```env
-# Optional: AI Story Generation (uses mocks if not provided)
+# Optional: AI Story Generation (uses mocks if neither key is provided)
 XAI_API_KEY=your_grok_api_key_here
+# Optional: used when xAI is out of credits, rate-limited, or does not answer.
+# Also used alone when XAI_API_KEY is unset. STORY_LAB_TEXT_PROVIDER=claude skips xAI.
+ANTHROPIC_API_KEY=your_claude_api_key_here
+# ANTHROPIC_MODEL=claude-sonnet-4-5
 
 # Optional: Audio Generation (uses mocks if not provided)
 ELEVENLABS_API_KEY=your_elevenlabs_api_key_here

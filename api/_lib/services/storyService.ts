@@ -37,6 +37,8 @@ import { TropeSelection, TropeSubversionService } from './tropeSubversionService
 import { logError, logWarn, logApiError, logInfo, logPerformance, LogContext } from '../utils/logger';
 import { estimateReadTimeMinutes } from '../utils/readTime';
 import { getRemainingRequestBudgetMs, getXaiFastTimeoutMs, getXaiPrimaryTimeoutMs, type XaiReasoningEffort } from '../config/xaiConfig';
+import { ClaudeTextClient } from './claudeTextClient';
+import { generateWithTextProviders } from './textGenerationFallback';
 import { MIN_XAI_FALLBACK_TIMEOUT_MS, XaiTextClient, type XaiTextResponse } from './xaiTextClient';
 import {
   analyzeEmotionalTone,
@@ -197,13 +199,16 @@ const CONTINUATION_STATE_RESERVED_CHARACTER_SLOTS = 3;
 const CONTINUATION_STATE_RESERVED_THREAD_SLOTS = 2;
 
 export class StoryService {
-  private readonly xaiClient = new XaiTextClient();
+  private readonly xaiClient: XaiTextClient;
+  private readonly claudeClient: ClaudeTextClient;
   private readonly cliffhangerService = new CliffhangerService();
   private readonly tropeService = new TropeSubversionService();
 
-  constructor() {
-    if (!this.xaiClient.hasApiKey()) {
-      logWarn('XAI_API_KEY not found in environment variables', {
+  constructor(xaiClient = new XaiTextClient(), claudeClient = new ClaudeTextClient()) {
+    this.xaiClient = xaiClient;
+    this.claudeClient = claudeClient;
+    if (!this.xaiClient.hasApiKey() && !this.claudeClient.hasApiKey()) {
+      logWarn('Neither XAI_API_KEY nor ANTHROPIC_API_KEY was found in environment variables', {
         endpoint: 'StoryService',
         method: 'constructor'
       });
@@ -215,7 +220,7 @@ export class StoryService {
   }
 
   private missingProviderError(): Error {
-    return new Error('The AI story engine is not configured for this deployment. Set XAI_API_KEY before generating stories.');
+    return new Error('The AI story engine is not configured for this deployment. Set XAI_API_KEY or ANTHROPIC_API_KEY before generating stories.');
   }
 
   /**
@@ -872,7 +877,7 @@ export class StoryService {
       ? Math.max(200, Math.ceil(input.wordCount / Math.max(1, chapterOptions.totalChapters)))
       : input.wordCount;
 
-    if (!this.xaiClient.hasApiKey()) {
+    if (!this.xaiClient.hasApiKey() && !this.claudeClient.hasApiKey()) {
       if (this.isProductionRuntime()) {
         throw this.missingProviderError();
       }
@@ -912,7 +917,10 @@ export class StoryService {
         modelPreference
       });
 
-      const response = await this.xaiClient.generateText({
+      const response = await generateWithTextProviders({
+        xaiClient: this.xaiClient,
+        claudeClient: this.claudeClient,
+        request: {
         operation: 'genesis',
         system: systemPrompt,
         user: userPrompt,
@@ -929,6 +937,7 @@ export class StoryService {
         allowFallback: !chapterOptions?.preferFastModel,
         requestStartedAtMs,
         context
+      }
       });
 
       logPerformance('Grok API call', response.latencyMs, {
@@ -954,8 +963,8 @@ export class StoryService {
         spicyLevel: input.spicyLevel,
         chapterNumber: chapterOptions?.chapterNumber
       });
-      
-      throw new Error('AI service temporarily unavailable');
+
+      throw error instanceof Error ? error : new Error('AI service temporarily unavailable');
     }
   }
 
@@ -965,7 +974,7 @@ export class StoryService {
     context?: LogContext,
     chapterOptions?: ChapterGenerationOptions
   ): Promise<GeneratedTextResult> {
-    if (!this.xaiClient.hasApiKey()) {
+    if (!this.xaiClient.hasApiKey() && !this.claudeClient.hasApiKey()) {
       if (this.isProductionRuntime()) {
         throw this.missingProviderError();
       }
@@ -996,7 +1005,10 @@ export class StoryService {
         modelPreference
       });
 
-      const response = await this.xaiClient.generateText({
+      const response = await generateWithTextProviders({
+        xaiClient: this.xaiClient,
+        claudeClient: this.claudeClient,
+        request: {
         operation: 'continuation',
         system: 'Continue this story in the same style and tone. Maintain character development, spice level, and plot progression. Keep the same supernatural atmosphere and romantic intensity. CRITICAL: Use [Character Name]: "dialogue" format for all speech and [Narrator]: for descriptive text to match the existing story format.',
         user: prompt,
@@ -1013,6 +1025,7 @@ export class StoryService {
         allowFallback: !chapterOptions?.preferFastModel,
         requestStartedAtMs,
         context
+      }
       });
 
       logPerformance('Grok API continuation call', response.latencyMs, {
@@ -1035,8 +1048,8 @@ export class StoryService {
       logApiError('Grok AI (Continuation)', error, context, {
         chapterNumber
       });
-      
-      throw new Error('AI service temporarily unavailable');
+
+      throw error instanceof Error ? error : new Error('AI service temporarily unavailable');
     }
   }
 

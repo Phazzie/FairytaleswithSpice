@@ -6,7 +6,7 @@ Created: 2026-05-28 16:49 EDT
 
 Take the current Vercel-ready Story Lab from "working MVP" to a more polished product slice:
 
-- keep xAI/Grok as the only live AI provider;
+- keep xAI/Grok as the primary live AI provider. As of 2026-12-15, Claude can write a chapter when xAI cannot. Continuity extraction, images, and audio stay on their existing providers.
 - migrate active story generation, continuation, and Story Lab evaluation to xAI's documented Grok multi-agent model family;
 - make the front end feel snazzy, specific, charming, and user-friendly without turning the app into a marketing landing page;
 - add local durable story workspace memory and AI-assisted continuity extraction;

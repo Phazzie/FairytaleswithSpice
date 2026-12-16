@@ -9,6 +9,7 @@ import {
   type XaiReasoningEffort
 } from '../config/xaiConfig';
 import { logApiError, logInfo, logPerformance, logWarn, LogContext } from '../utils/logger';
+import { classifyProviderFailure, isXaiProfileRetryable, xaiReaderMessage, type ProviderFailureKind } from './providerFailure';
 
 /**
  * The shortest window worth starting a fast-profile retry in. Below it the
@@ -80,6 +81,16 @@ interface XaiResponsesPayload {
     output_tokens?: number;
     total_tokens?: number;
   };
+}
+
+export class TextProviderError extends Error {
+  readonly failureKind: ProviderFailureKind;
+
+  constructor(failureKind: ProviderFailureKind, message: string) {
+    super(message);
+    this.name = 'TextProviderError';
+    this.failureKind = failureKind;
+  }
 }
 
 export class XaiTextClient {
@@ -333,22 +344,17 @@ export class XaiTextClient {
   }
 
   private isRetryableProviderError(error: any): boolean {
-    const providerError = this.getProviderError(error);
-    const status = providerError.response?.status;
-    if (status === undefined) {
-      return providerError.code === 'ECONNABORTED'
-        || providerError.code === 'ETIMEDOUT'
-        || providerError.code === 'ECONNRESET'
-        || providerError.message?.toLowerCase().includes('timeout') === true;
-    }
-
-    return status === 408 || status === 429 || status >= 500;
+    return isXaiProfileRetryable(error);
   }
 
   private toUnavailableError(error: any): Error {
+    const kind = classifyProviderFailure(error);
     const providerError = this.getProviderError(error);
     const status = providerError.response?.status ? ` (${providerError.response.status})` : '';
-    return new Error(`xAI service temporarily unavailable${status}`);
+    const message = kind === 'timed_out' || kind === 'unavailable'
+      ? `xAI service temporarily unavailable${status}`
+      : xaiReaderMessage(kind);
+    return new TextProviderError(kind, message);
   }
 
   private getProviderError(error: any): { response?: { status?: number }; code?: string; message?: string } {
