@@ -21,6 +21,7 @@ import type {
 } from '../types/contracts';
 import { HEAT_INTIMACY_BOUNDARIES, HEAT_TENSION_MODES } from './contracts';
 import { isClassicStoryTheme } from '../../../shared/themeVocabulary';
+import { hasConfiguredTextProvider } from '../services/textGenerationFallback';
 import { StoryService } from '../services/storyService';
 import { buildContinuationResponse, buildGenesisResponse } from './mockData';
 import { getTransientStorySnapshot, persistStoryIteration } from './stateStore';
@@ -83,7 +84,7 @@ const DEFAULT_CLASSIC_THEME: ThemeType = 'forbidden_love';
 
 export function shouldUseMockStoryLab(): boolean {
   const forceMock = process.env['STORY_LAB_FORCE_MOCK'] ?? '';
-  return !isProductionRuntime() && (MOCK_FLAG_VALUES.has(forceMock.toLowerCase()) || !process.env['XAI_API_KEY']);
+  return !isProductionRuntime() && (MOCK_FLAG_VALUES.has(forceMock.toLowerCase()) || !hasConfiguredTextProvider());
 }
 
 function isProductionRuntime(): boolean {
@@ -91,7 +92,7 @@ function isProductionRuntime(): boolean {
 }
 
 function shouldFailClosedForMissingProvider(): boolean {
-  return isProductionRuntime() && !process.env['XAI_API_KEY'];
+  return isProductionRuntime() && !hasConfiguredTextProvider();
 }
 
 function missingProviderResponse(): StoryLabErrorResponse {
@@ -99,7 +100,7 @@ function missingProviderResponse(): StoryLabErrorResponse {
     success: false,
     error: {
       code: 'AI_UNAVAILABLE',
-      message: 'The AI story engine is not configured for this deployment. Set XAI_API_KEY before generating stories.'
+      message: 'The AI story engine is not configured for this deployment. Set XAI_API_KEY or ANTHROPIC_API_KEY before generating stories.'
     }
   };
 }

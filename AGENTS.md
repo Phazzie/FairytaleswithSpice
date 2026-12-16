@@ -1,6 +1,6 @@
 # AGENTS.md - Fairytales with Spice
 
-Last updated: 2026-12-15 09:30 EST
+Last updated: 2026-12-15 20:20 EST
 
 This file is read automatically by AI coding agents. It is the repo-level operating guide for current Story Lab platform work, recovery work, and autonomous sessions.
 
@@ -321,7 +321,7 @@ Keep these files current during the recovery:
 | Frontend | Angular 20 with SSR (`@angular/ssr`) |
 | API target | Vercel serverless functions under `api/` |
 | Shared API code | `api/_lib/` |
-| AI / Story Generation | xAI Grok API (`XAI_API_KEY`) |
+| AI / Story Generation | xAI Grok API (`XAI_API_KEY`), with Claude (`ANTHROPIC_API_KEY`) when xAI cannot answer |
 | Language | TypeScript 5.9.x |
 | Unit Tests | Karma + Jasmine inside `story-generator/` |
 | Integration Tests | Custom `tsx` harness in root `tests/` |
@@ -454,7 +454,10 @@ Record mined ideas in `NOT_TAKEN_FEATURE_LEDGER.md`.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `XAI_API_KEY` | Required for real story generation | xAI/Grok API key |
+| `XAI_API_KEY` | Required for Grok generation | xAI/Grok API key. Real generation can also use `ANTHROPIC_API_KEY`. |
+| `ANTHROPIC_API_KEY` | Optional | Claude Messages API key. In `auto` mode Claude writes the chapter when xAI is out of credits, rate-limited, rejects the key, or does not answer and time remains. |
+| `ANTHROPIC_MODEL` | Optional | Claude model. Defaults to `claude-sonnet-4-5`. |
+| `STORY_LAB_TEXT_PROVIDER` | Optional | `auto` (default), `xai`, or `claude`. |
 | `FRONTEND_URL` or allowed-origin config | Production dependent | CORS origin control |
 | `NODE_ENV` | Optional | Environment mode |
 

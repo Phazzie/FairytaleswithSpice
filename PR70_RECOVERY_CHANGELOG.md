@@ -4,6 +4,14 @@ Created: 2026-05-26 00:12 EDT
 
 This is the chronological work log for the PR #70 recovery. It should capture commands, decisions, self-review notes, validation results, and anything that changes the plan.
 
+## 2026-12-15 UTC - Claude can write a chapter when xAI cannot
+
+Story generation still asks xAI first. A credit rejection, rate limit, rejected key, or an xAI call that does not answer is no longer collapsed into "AI service temporarily unavailable" before the caller can tell what happened. When `ANTHROPIC_API_KEY` is set and the function window still has at least 15 seconds, Claude writes that chapter. `STORY_LAB_TEXT_PROVIDER=claude` skips xAI. A deployment with neither key still fails closed in production, and the message names both keys.
+
+The 2026-12-15 production failure on `1509db1` was a 40 second xAI abort, not a credit payload. A credit response returns immediately, so Claude still has the rest of the 60 second function window. A full 40 second abort leaves about 15 seconds, which is the minimum Claude attempt.
+
+Validation: `npm run test:text-provider-fallback`. Credit failures do not spend the xAI fast-profile retry.
+
 ## 2026-12-15 UTC - Public app proof after the queue merges
 
 Checked `main` at `1509db1`, which is the merge of #376. The open pull-request queue is #370 only. Branch `claude/project-thread-w3dej5` is still on the remote.

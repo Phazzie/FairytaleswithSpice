@@ -279,11 +279,15 @@ assert(
   'Story Lab chapters should preserve an intentional empty rawContent string'
 );
 
-withEnv({ XAI_API_KEY: undefined, STORY_LAB_FORCE_MOCK: undefined, NODE_ENV: undefined, VERCEL_ENV: undefined }, () => {
+withEnv({ XAI_API_KEY: undefined, ANTHROPIC_API_KEY: undefined, STORY_LAB_FORCE_MOCK: undefined, NODE_ENV: undefined, VERCEL_ENV: undefined }, () => {
   assert(shouldUseMockStoryLab(), 'missing provider key should use mock Story Lab fallback outside production');
 });
 
-withEnv({ XAI_API_KEY: undefined, STORY_LAB_FORCE_MOCK: undefined, NODE_ENV: 'production', VERCEL_ENV: undefined }, () => {
+withEnv({ XAI_API_KEY: undefined, ANTHROPIC_API_KEY: 'claude-test', STORY_LAB_FORCE_MOCK: undefined, NODE_ENV: undefined, VERCEL_ENV: undefined }, () => {
+  assert(!shouldUseMockStoryLab(), 'a Claude key alone should choose the real engine path');
+});
+
+withEnv({ XAI_API_KEY: undefined, ANTHROPIC_API_KEY: undefined, STORY_LAB_FORCE_MOCK: undefined, NODE_ENV: 'production', VERCEL_ENV: undefined }, () => {
   assert(!shouldUseMockStoryLab(), 'production missing provider key should not use mock Story Lab fallback');
 });
 
@@ -507,7 +511,7 @@ function buildMockContinuationResult(title: string, content: string, rawContent:
     assert(response.error.code === 'PARTIAL_GENERATION_FAILED', 'zero-chapter failure should use the same error code as before');
   });
 
-  await withEnvAsync({ XAI_API_KEY: undefined, STORY_LAB_FORCE_MOCK: undefined, NODE_ENV: 'production', VERCEL_ENV: undefined }, async () => {
+  await withEnvAsync({ XAI_API_KEY: undefined, ANTHROPIC_API_KEY: undefined, STORY_LAB_FORCE_MOCK: undefined, NODE_ENV: 'production', VERCEL_ENV: undefined }, async () => {
     const response = await generateStoryLabGenesis(blueprint, {
       serviceFactory: () => ({
         generateStory: async () => {
@@ -524,7 +528,7 @@ function buildMockContinuationResult(title: string, content: string, rawContent:
     assert(response.error.message.includes('XAI_API_KEY'), 'production missing provider key should tell operators what is missing');
   });
 
-  await withEnvAsync({ XAI_API_KEY: undefined, STORY_LAB_FORCE_MOCK: undefined, NODE_ENV: undefined, VERCEL_ENV: 'production' }, async () => {
+  await withEnvAsync({ XAI_API_KEY: undefined, ANTHROPIC_API_KEY: undefined, STORY_LAB_FORCE_MOCK: undefined, NODE_ENV: undefined, VERCEL_ENV: 'production' }, async () => {
     const response = await continueStoryLab({
       storyId: payload.summary.storyId,
       chapterBatchSize: 1,
